@@ -1,0 +1,32 @@
+project:
+  type: book
+
+book:
+  title: "MED5021 Advanced Stats Manual"
+  author: "Clarisse de Vries"
+  date: today
+  date-format: "D MMMM YYYY"
+  #downloads: [pdf]
+  chapters:
+    - index.qmd
+    - chapters/01-mlr.qmd
+    # - chapters/05-prep2.qmd
+    # - chapters/07-descriptive.qmd
+    # - chapters/08-estimation.qmd
+    # - chapters/09-comparison.qmd
+    # - chapters/10-regression.qmd
+    # - chapters/11-adjustment.qmd
+    # - chapters/12-summary.qmd
+#  appendices:
+#    - chapters/99-glossary.qmd
+
+format:
+  html:
+    theme: cosmo
+  # pdf:
+  #   documentclass: scrreprt
+  #   include-before-body:
+  #     - images/cover-titlepage.tex
+  #   header-includes:
+  #     - \renewcommand{\maketitle}{}
+

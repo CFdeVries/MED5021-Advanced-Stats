@@ -1,0 +1,51 @@
+# Quarto build artifacts and cache
+/.quarto/
+/_book/
+*_files/
+*_cache/
+
+# Rendered deck output (seminars/ is a separate Quarto project; *_files/
+# above already covers its libs/ companion folders, this covers the .html
+# itself). Same treatment as /_book/ above: source is tracked, output isn't.
+seminars/*.html
+
+# Chapter 1's write.csv() demo writes this next to the chapter file on every render
+/chapters/visits.csv
+
+# renv (activate.R, settings.json and lock file ARE tracked; see renv/.gitignore)
+renv/library/
+renv/local/
+renv/cellar/
+renv/lock/
+renv/python/
+renv/sandbox/
+renv/staging/
+
+# R session/session files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# OS cruft
+.DS_Store
+
+# Claude Code local tool state
+.claude/
+
+**/*.quarto_ipynb
+
+# Internal planning/instruction docs, not part of the published book
+*.md
+# ...except the repo's own public-facing README
+!README.md
+
+# Reference-only slide material: old Stata-era decks, the epi department's own
+# decks (branding source), and working .pptx/.potx trial decks. Not text, no
+# useful diff, never pushed. See seminars/CLAUDE.md.
+slides_2025/
+slides_2025_Epi/
+slides_2026/
+
+# Summative assessment materials (private: questions, keys, marking). Never pushed.
+assessment/
