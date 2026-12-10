@@ -202,17 +202,17 @@ window.Quarto = {
   <li><a href="#dataset" id="toc-dataset" class="nav-link" data-scroll-target="#dataset"><span class="header-section-number">1.2</span> Dataset</a></li>
   <li><a href="#set-up" id="toc-set-up" class="nav-link" data-scroll-target="#set-up"><span class="header-section-number">1.3</span> Set up</a></li>
   <li><a href="#model" id="toc-model" class="nav-link" data-scroll-target="#model"><span class="header-section-number">1.4</span> Model</a></li>
-  <li><a href="#adding-an-interaction-term" id="toc-adding-an-interaction-term" class="nav-link" data-scroll-target="#adding-an-interaction-term"><span class="header-section-number">1.5</span> Adding an interaction term</a></li>
+  <li><a href="#sec-01-interact" id="toc-sec-01-interact" class="nav-link" data-scroll-target="#sec-01-interact"><span class="header-section-number">1.5</span> Adding an interaction term</a></li>
   <li><a href="#diagnostic-plots" id="toc-diagnostic-plots" class="nav-link" data-scroll-target="#diagnostic-plots"><span class="header-section-number">1.6</span> Diagnostic plots</a></li>
   <li><a href="#goodness-of-fit" id="toc-goodness-of-fit" class="nav-link" data-scroll-target="#goodness-of-fit"><span class="header-section-number">1.7</span> Goodness of fit</a>
   <ul class="collapse">
   <li><a href="#adjusted-r²" id="toc-adjusted-r²" class="nav-link" data-scroll-target="#adjusted-r²"><span class="header-section-number">1.7.1</span> Adjusted R²</a></li>
   <li><a href="#akaike-information-criterion-aic" id="toc-akaike-information-criterion-aic" class="nav-link" data-scroll-target="#akaike-information-criterion-aic"><span class="header-section-number">1.7.2</span> Akaike Information Criterion (AIC)</a></li>
-  <li><a href="#likelihood-ratio-test" id="toc-likelihood-ratio-test" class="nav-link" data-scroll-target="#likelihood-ratio-test"><span class="header-section-number">1.7.3</span> Likelihood ratio test</a></li>
+  <li><a href="#sec-01-lrt" id="toc-sec-01-lrt" class="nav-link" data-scroll-target="#sec-01-lrt"><span class="header-section-number">1.7.3</span> Likelihood ratio test</a></li>
   </ul></li>
   <li><a href="#interpreting-the-interaction" id="toc-interpreting-the-interaction" class="nav-link" data-scroll-target="#interpreting-the-interaction"><span class="header-section-number">1.8</span> Interpreting the interaction</a></li>
   <li><a href="#non-linearity" id="toc-non-linearity" class="nav-link" data-scroll-target="#non-linearity"><span class="header-section-number">1.9</span> Non-linearity</a></li>
-  <li><a href="#multicollinearity" id="toc-multicollinearity" class="nav-link" data-scroll-target="#multicollinearity"><span class="header-section-number">1.10</span> Multicollinearity</a></li>
+  <li><a href="#sec-01-mc" id="toc-sec-01-mc" class="nav-link" data-scroll-target="#sec-01-mc"><span class="header-section-number">1.10</span> Multicollinearity</a></li>
   <li><a href="#variable-selection" id="toc-variable-selection" class="nav-link" data-scroll-target="#variable-selection"><span class="header-section-number">1.11</span> Variable selection</a></li>
   <li><a href="#exercise" id="toc-exercise" class="nav-link" data-scroll-target="#exercise"><span class="header-section-number">1.12</span> Exercise</a></li>
   </ul>
@@ -223,7 +223,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="sec-04-prep1" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Multiple linear regression (Week 1)</span></span></h1>
+<h1 class="title"><span id="sec-01-mlr" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Multiple linear regression (Week 1)</span></span></h1>
 </div>
 
 
@@ -260,9 +260,9 @@ window.Quarto = {
 <p>As before, we recommend working within an RStudio project. You can create a new project or open an existing one before proceeding.</p>
 <p>First, we will load the R packages <code>readr</code>, <code>dplyr</code>, <code>here</code>, <code>broom</code>, and the graphics package <code>ggplot</code>, which you will have encountered in the Introduction to Statistics module. We will also need to install and load:</p>
 <ul>
-<li><p>The <code>lmtest</code> package, which will enable us to run a likelihood ratio test (see section xx)</p></li>
-<li><p>The <code>interactions</code> package, which will enable us to visualise interactions (see section yy).</p></li>
-<li><p>The <code>car</code> package, which will be used to quantify multicollinearity (see section zz).</p></li>
+<li><p>The <code>lmtest</code> package, which will enable us to run a likelihood ratio test (see section <a href="#sec-01-lrt" class="quarto-xref"><span>Section 1.7.3</span></a>)</p></li>
+<li><p>The <code>interactions</code> package, which will enable us to visualise interactions (see section <a href="#sec-01-interact" class="quarto-xref"><span>Section 1.5</span></a>).</p></li>
+<li><p>The <code>car</code> package, which will be used to quantify multicollinearity (see section <a href="#sec-01-mc" class="quarto-xref"><span>Section 1.10</span></a>).</p></li>
 </ul>
 <p>If <code>lmtest</code>, <code>interactions</code> and/or <code>car</code> aren’t already on your machine, ensure you install them first by using the function <code>install.packages()</code>.</p>
 <p>We will then read in the updated <code>nhanes_mph</code> dataset.</p>
@@ -343,8 +343,8 @@ F-statistic: 72.43 on 5 and 31222 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 </section>
-<section id="adding-an-interaction-term" class="level2" data-number="1.5">
-<h2 data-number="1.5" class="anchored" data-anchor-id="adding-an-interaction-term"><span class="header-section-number">1.5</span> Adding an interaction term</h2>
+<section id="sec-01-interact" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sec-01-interact"><span class="header-section-number">1.5</span> Adding an interaction term</h2>
 <p>In the lecture you saw an example of where the influence of a variable may be multiplicative rather than additive. In such cases, we say that there is an interaction between two variables. This means that the influence of one variable (on the outcome) differs depending on the value of another variable in the regression model. It is often important to test for interaction effects, with sex/gender interactions common.</p>
 <p>In the previous model, our primary interest was the association between sedentary behaviour and cholesterol after adjusting for age, gender and education. This model also assumes that the association between each predictor and cholesterol is constant across the levels of the other predictors.</p>
 <p>For example, the model assumes that the relationship between age and cholesterol is the same for men and women. We will now investigate whether this assumption holds by introducing an interaction term between age and gender.</p>
@@ -473,8 +473,8 @@ F-statistic: 159.7 on 6 and 31221 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 <p>The AIC for the model with the age-by-gender interaction term is lower than that of the model without the interaction (92,551 vs 93,133), suggesting that the addition of the interaction term provides a better balance between model fit and model complexity. This provides further evidence in favour of retaining the interaction term.</p>
 </section>
-<section id="likelihood-ratio-test" class="level3" data-number="1.7.3">
-<h3 data-number="1.7.3" class="anchored" data-anchor-id="likelihood-ratio-test"><span class="header-section-number">1.7.3</span> Likelihood ratio test</h3>
+<section id="sec-01-lrt" class="level3" data-number="1.7.3">
+<h3 data-number="1.7.3" class="anchored" data-anchor-id="sec-01-lrt"><span class="header-section-number">1.7.3</span> Likelihood ratio test</h3>
 <p>We now know that the model with the interaction term explains a greater proportion of the variance than the model without the interaction term, and that it provides a better balance between model fit and model complexity. The likelihood ratio test can be used to determine whether this improvement in model fit is statistically significant. In order to run this test, we will use the function <code>lrtest()</code> from the <code>lmtest</code> package.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">lrtest</span>(m_adj, m_adj_int)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -584,8 +584,8 @@ age:genderFemale         0.0165749  0.0006828  24.274  &lt; 2e-16 ***</code></pr
 </div>
 </div>
 </section>
-<section id="multicollinearity" class="level2" data-number="1.10">
-<h2 data-number="1.10" class="anchored" data-anchor-id="multicollinearity"><span class="header-section-number">1.10</span> Multicollinearity</h2>
+<section id="sec-01-mc" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="sec-01-mc"><span class="header-section-number">1.10</span> Multicollinearity</h2>
 <p>You will recall from the multiple linear regression lecture that highly correlated variables can cause problems in a regression model. We call this multicollinearity. When multicollinearity is present, it becomes difficult to distinguish the effect of one variable from the effect of another, making the regression coefficients less reliable. If our aim is to interpret the individual effects of the correlated variables, we may need to decide which variable should be retained in the final model. However, if the purpose of including these variables is simply to adjust for their effects rather than to interpret their individual regression coefficients, they can often be safely retained in the model despite the presence of multicollinearity.</p>
 <p>Let’s say we wish to look at the relationship between adiposity and cholesterol. In the dataset, we have both body mass index (<code>bmi</code>) and waist-to-height ratio (<code>whtr</code>). These variables are likely correlated with each other. We can visualise this relationship with a scatterplot.</p>
 <div class="cell">
