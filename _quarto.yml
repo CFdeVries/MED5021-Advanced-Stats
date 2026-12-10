@@ -23,10 +23,10 @@ book:
 format:
   html:
     theme: cosmo
-  # pdf:
-  #   documentclass: scrreprt
-  #   include-before-body:
-  #     - images/cover-titlepage.tex
-  #   header-includes:
-  #     - \renewcommand{\maketitle}{}
+  pdf:
+    documentclass: scrreprt
+    include-before-body:
+      - images/cover-titlepage.tex
+    header-includes:
+      - \renewcommand{\maketitle}{}
 

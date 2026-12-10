@@ -1,4 +1,4 @@
-# Multiple linear regression (Week 1) {#sec-04-prep1}
+# Multiple linear regression (Week 1) {#sec-01-mlr}
 
 ## Theoretical Background
 
@@ -28,11 +28,11 @@ As before, we recommend working within an RStudio project. You can create a new 
 
 First, we will load the R packages `readr`, `dplyr`, `here`, `broom`, and the graphics package `ggplot`, which you will have encountered in the Introduction to Statistics module. We will also need to install and load:
 
-- The `lmtest` package, which will enable us to run a likelihood ratio test (see section xx)
+- The `lmtest` package, which will enable us to run a likelihood ratio test (see section @sec-01-lrt)
 
-- The `interactions` package, which will enable us to visualise interactions (see section yy).
+- The `interactions` package, which will enable us to visualise interactions (see section @sec-01-interact).
 
-- The `car` package, which will be used to quantify multicollinearity (see section zz).
+- The `car` package, which will be used to quantify multicollinearity (see section @sec-01-mc).
 
 If `lmtest`, `interactions` and/or `car` aren’t already on your machine, ensure you install them first by using the function `install.packages()`.
 
@@ -98,7 +98,7 @@ summary(m_adj)
 
 ```
 
-## Adding an interaction term
+## Adding an interaction term {#sec-01-interact}
 
 In the lecture you saw an example of where the influence of a variable may be multiplicative rather than additive. In such cases, we say that there is an interaction between two variables. This means that the influence of one variable (on the outcome) differs depending on the value of another variable in the regression model. It is often important to test for interaction effects, with sex/gender interactions common.
 
@@ -183,7 +183,7 @@ AIC(m_adj_int)
 
 The AIC for the model with the age-by-gender interaction term is lower than that of the model without the interaction (92,551 vs 93,133), suggesting that the addition of the interaction term provides a better balance between model fit and model complexity. This provides further evidence in favour of retaining the interaction term.
 
-### Likelihood ratio test
+### Likelihood ratio test {#sec-01-lrt}
 
 We now know that the model with the interaction term explains a greater proportion of the variance than the model without the interaction term, and that it provides a better balance between model fit and model complexity. The likelihood ratio test can be used to determine whether this improvement in model fit is statistically significant. In order to run this test, we will use the function `lrtest()` from the `lmtest` package.
 
@@ -260,7 +260,7 @@ Does the addition of age^2^ improve model fit?
 Do the model's assumptions still hold?
 :::
 
-## Multicollinearity
+## Multicollinearity {#sec-01-mc}
 
 You will recall from the multiple linear regression lecture that highly correlated variables can cause problems in a regression model. We call this multicollinearity. When multicollinearity is present, it becomes difficult to distinguish the effect of one variable from the effect of another, making the regression coefficients less reliable. If our aim is to interpret the individual effects of the correlated variables, we may need to decide which variable should be retained in the final model. However, if the purpose of including these variables is simply to adjust for their effects rather than to interpret their individual regression coefficients, they can often be safely retained in the model despite the presence of multicollinearity.
 
